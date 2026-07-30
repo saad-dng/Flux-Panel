@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FluxPanel</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem("fluxpanel-theme");
+        var valid = ["dark","light","oled","cyberpunk","matrix","synthwave","glass","nord","catppuccin"];
+        if (valid.indexOf(t) === -1) t = "dark";
+        document.documentElement.className = t;
+        var accent = localStorage.getItem("fluxpanel-accent");
+        if (accent) {
+          document.documentElement.style.setProperty("--color-accent", accent);
+          document.documentElement.style.setProperty("--color-accent-bg", accent + "20");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
